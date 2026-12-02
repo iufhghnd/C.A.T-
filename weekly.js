@@ -1,6 +1,8 @@
 (function () {
     var countText = document.getElementById("bulletin-count");
-    var count = parseInt(countText.getAttribute("data-count"), 10);
+    var stage = document.getElementById("bulletin-stage");
+    var bulletins = window.CAT_WEEKLY_BULLETINS;
+    var count = 0;
     var current = 0;
     var lightbox = document.getElementById("bulletin-lightbox");
     var largeImage = document.getElementById("bulletin-large-image");
@@ -8,8 +10,49 @@
     var previous = document.getElementById("bulletin-previous");
     var next = document.getElementById("bulletin-next");
 
-    if (isNaN(count)) {
-        count = 0;
+    function isValidBulletin(bulletin) {
+        return bulletin &&
+            typeof bulletin.image === "string" &&
+            /^weekly-images\/[A-Za-z0-9._-]+\.(?:png|jpe?g|gif)$/i.test(bulletin.image) &&
+            bulletin.image.indexOf("..") === -1 &&
+            typeof bulletin.description === "string";
+    }
+
+    function createBulletinSlides() {
+        if (!bulletins || typeof bulletins.length !== "number") {
+            return false;
+        }
+
+        var index;
+        for (index = 0; index < bulletins.length && index < 7; index++) {
+            if (!isValidBulletin(bulletins[index])) {
+                return false;
+            }
+        }
+
+        count = Math.min(bulletins.length, 7);
+        for (index = 0; index < count; index++) {
+            var bulletin = bulletins[index];
+            var slide = document.createElement("div");
+            var imageButton = document.createElement("button");
+            var image = document.createElement("img");
+
+            slide.id = "bulletin-slide-" + index;
+            slide.className = index === 0
+                ? "bulletin-slide bulletin-slide-active"
+                : "bulletin-slide";
+            imageButton.type = "button";
+            imageButton.className = "bulletin-image-button";
+            imageButton.id = "bulletin-open-" + index;
+            imageButton.title = "点击放大并查看报刊描述";
+            image.src = bulletin.image;
+            image.alt = "第 " + (index + 1) + " 期每周报刊";
+            imageButton.appendChild(image);
+            slide.appendChild(imageButton);
+            stage.appendChild(slide);
+        }
+
+        return true;
     }
 
     function bind(element, eventName, handler) {
@@ -63,9 +106,9 @@
 
     function openLightbox() {
         var image = document.getElementById("bulletin-open-" + current).getElementsByTagName("img")[0];
-        var description = document.getElementById("bulletin-description-" + current);
         largeImage.src = image.src;
-        detailText.innerHTML = description.innerHTML;
+        detailText.innerHTML = "";
+        detailText.appendChild(document.createTextNode(bulletins[current].description));
         lightbox.className = "bulletin-lightbox bulletin-lightbox-open";
     }
 
@@ -100,6 +143,19 @@
             closeLightbox();
         }
     });
+
+    if (!createBulletinSlides()) {
+        document.getElementById("bulletin-empty").innerHTML = "报刊数据格式错误，请联系网站维护者。";
+        previous.disabled = true;
+        next.disabled = true;
+        return;
+    }
+
+    if (count === 0) {
+        document.getElementById("bulletin-empty").innerHTML = "本周报刊暂未发布。";
+    } else {
+        document.getElementById("bulletin-empty").className = "bulletin-empty bulletin-empty-hidden";
+    }
 
     for (var index = 0; index < count; index++) {
         (function (slideIndex) {

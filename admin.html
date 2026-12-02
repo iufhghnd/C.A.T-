@@ -16,37 +16,23 @@
                 <a class="nav-button" href="index.html">首页</a>
                 <a class="nav-button" href="weekly.html">每周报刊</a>
                 <a class="nav-button" href="download.html">下载</a>
-                <a class="nav-button" href="account.html">账户</a>
+                <a class="nav-button active" href="admin.html">发布说明</a>
             </div>
         </div>
     </div>
 
     <div class="page account-page">
         <div class="account-card admin-card">
-            <h1>管理员文档</h1>
-            <p>当前管理员：__ADMIN_EMAIL__</p>
-            <p class="notice">__MESSAGE__</p>
-            <h2>设立用户管理员</h2>
-            <p>输入已经注册的用户名，即可授予该账户管理员权限。</p>
-            <form action="/admin/promote" method="post">
-                <input type="hidden" name="csrf" value="__CSRF__">
-                <label for="promote-username">用户名字</label>
-                <input id="promote-username" name="username" type="text" maxlength="32">
-                <input class="form-button" type="submit" value="设为管理员">
-            </form>
-            <p class="admin-note">管理员可以设立其他管理员。管理员权限不能通过此页面撤销；最后一位管理员须先设立另一位管理员，才能注销账户。</p>
-        </div>
-        <div class="account-card admin-card">
-            <h2>添加每周报刊</h2>
-            <p>上传 JPG、PNG 或 GIF 图片（最大 5 MB），并填写事件描述。网站保留最新 7 期，新增报刊时自动移除最旧一期。</p>
-            <form action="/admin/weekly/add" method="post" enctype="multipart/form-data">
-                <input type="hidden" name="csrf" value="__CSRF__">
-                <label for="weekly-image">报刊图片</label>
-                <input id="weekly-image" name="image" type="file" accept="image/jpeg,image/png,image/gif">
-                <label for="weekly-description">事件描述（最多2000字）</label>
-                <textarea id="weekly-description" name="description" rows="6" maxlength="2000"></textarea>
-                <input class="form-button" type="submit" value="发布报刊">
-            </form>
+            <h1>每周报刊发布说明</h1>
+            <p>这是静态网站，没有网页登录和上传功能。只有有权修改项目仓库的维护者才能发布报刊；请不要把账户密码或管理员密钥写入网页文件。</p>
+            <ol>
+                <li>将报刊图片放入项目里的 <code>weekly-images</code> 文件夹，使用 JPG、PNG 或 GIF 格式。</li>
+                <li>打开 <code>weekly-data.js</code>，在 <code>window.CAT_WEEKLY_BULLETINS</code> 数组中添加一条记录，写入图片相对路径和事件描述。</li>
+                <li>保存修改并推送到 GitHub 仓库。GitHub Pages 部署完成后，所有访客会看到更新后的报刊。</li>
+            </ol>
+            <p>每条记录格式如下。路径相对于网站目录；描述会以纯文本显示：</p>
+            <pre class="bulletin-example">{ image: "weekly-images/2026-12-02.jpg", description: "填写本期报刊的事件描述。" }</pre>
+            <p>请在每条记录后加逗号，最多保留 7 条；数组按从新到旧排列。静态网站无法验证访客身份或在浏览器中安全地保存管理员账户。</p>
         </div>
     </div>
 

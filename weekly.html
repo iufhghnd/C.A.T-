@@ -16,7 +16,7 @@
                 <a class="nav-button" href="index.html">首页</a>
                 <a class="nav-button active" href="weekly.html">每周报刊</a>
                 <a class="nav-button" href="download.html">下载</a>
-                <a class="nav-button" href="account.html">账户</a>
+                <a class="nav-button" href="admin.html">发布说明</a>
             </div>
         </div>
     </div>
@@ -29,11 +29,11 @@
         <div class="weekly-gallery">
             <button type="button" class="bulletin-arrow" id="bulletin-previous" title="上一期">&lt;</button>
             <div class="bulletin-stage" id="bulletin-stage">
-                __BULLETIN_SLIDES__
+                <p class="bulletin-empty" id="bulletin-empty">正在读取报刊……</p>
             </div>
             <button type="button" class="bulletin-arrow" id="bulletin-next" title="下一期">&gt;</button>
         </div>
-        <p class="bulletin-counter" id="bulletin-count" data-count="__BULLETIN_COUNT__">__BULLETIN_POSITION__</p>
+        <p class="bulletin-counter" id="bulletin-count">0 / 0</p>
     </div>
 
     <div class="bulletin-lightbox" id="bulletin-lightbox">
@@ -56,6 +56,7 @@
             <p>备案情况：待定</p>
         </div>
     </div>
+    <script type="text/javascript" src="weekly-data.js"></script>
     <script type="text/javascript" src="weekly.js"></script>
 </body>
 </html>
