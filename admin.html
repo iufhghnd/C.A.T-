@@ -1,0 +1,61 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>管理员文档 - C.A.T服务器</title>
+    <link rel="stylesheet" type="text/css" href="style.css">
+</head>
+<body>
+    <div class="top-bar">
+        <div class="header">
+            <a class="logo" href="index.html" title="C.A.T服务器首页">
+                <img src="cat-logo.png" alt="C.A.T服务器">
+            </a>
+            <div class="navigation">
+                <a class="nav-button" href="index.html">首页</a>
+                <a class="nav-button" href="weekly.html">每周报刊</a>
+                <a class="nav-button" href="download.html">下载</a>
+                <a class="nav-button" href="account.html">账户</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="page account-page">
+        <div class="account-card admin-card">
+            <h1>管理员文档</h1>
+            <p>当前管理员：__ADMIN_EMAIL__</p>
+            <p class="notice">__MESSAGE__</p>
+            <h2>设立用户管理员</h2>
+            <p>输入已经注册的用户名，即可授予该账户管理员权限。</p>
+            <form action="/admin/promote" method="post">
+                <input type="hidden" name="csrf" value="__CSRF__">
+                <label for="promote-username">用户名字</label>
+                <input id="promote-username" name="username" type="text" maxlength="32">
+                <input class="form-button" type="submit" value="设为管理员">
+            </form>
+            <p class="admin-note">管理员可以设立其他管理员。管理员权限不能通过此页面撤销；最后一位管理员须先设立另一位管理员，才能注销账户。</p>
+        </div>
+        <div class="account-card admin-card">
+            <h2>添加每周报刊</h2>
+            <p>上传 JPG、PNG 或 GIF 图片（最大 5 MB），并填写事件描述。网站保留最新 7 期，新增报刊时自动移除最旧一期。</p>
+            <form action="/admin/weekly/add" method="post" enctype="multipart/form-data">
+                <input type="hidden" name="csrf" value="__CSRF__">
+                <label for="weekly-image">报刊图片</label>
+                <input id="weekly-image" name="image" type="file" accept="image/jpeg,image/png,image/gif">
+                <label for="weekly-description">事件描述（最多2000字）</label>
+                <textarea id="weekly-description" name="description" rows="6" maxlength="2000"></textarea>
+                <input class="form-button" type="submit" value="发布报刊">
+            </form>
+        </div>
+    </div>
+
+    <div class="footer">
+        <div class="footer-content">
+            <p>网站制作人（网名）：一只流浪的扫兴客</p>
+            <p>网站负责人：待定</p>
+            <p>备案情况：待定</p>
+        </div>
+    </div>
+</body>
+</html>

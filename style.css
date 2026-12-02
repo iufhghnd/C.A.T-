@@ -136,6 +136,286 @@ body {
     color: #666666;
 }
 
+.account-page {
+    min-height: 360px;
+}
+
+.account-heading,
+.account-card {
+    background: #ffffff;
+    margin-bottom: 20px;
+    padding: 24px 30px;
+}
+
+.account-heading h1,
+.admin-card h1 {
+    color: #222222;
+    font-size: 30px;
+    line-height: 1.5;
+    margin-bottom: 8px;
+}
+
+.account-grid {
+    overflow: hidden;
+}
+
+.account-card {
+    border-top: 3px solid #e51c23;
+    float: left;
+    margin-right: 2%;
+    width: 41%;
+}
+
+.account-card h2 {
+    color: #222222;
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+.account-card p {
+    margin-bottom: 12px;
+}
+
+.account-card form {
+    margin-top: 14px;
+}
+
+.account-card label {
+    display: block;
+    font-weight: bold;
+    margin: 10px 0 3px;
+}
+
+.account-card input[type="text"],
+.account-card input[type="password"] {
+    border: 1px solid #bbbbbb;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    padding: 8px;
+    width: 94%;
+}
+
+.account-card .form-button {
+    background: #e51c23;
+    border: 0;
+    color: #ffffff;
+    cursor: pointer;
+    display: block;
+    font-size: 15px;
+    font-weight: bold;
+    margin-top: 16px;
+    padding: 10px 20px;
+}
+
+.account-card .secondary-button {
+    background: #555555;
+}
+
+.account-card .danger-button {
+    background: #9f1016;
+}
+
+.member-card,
+.admin-card {
+    float: none;
+    margin-right: 0;
+    width: auto;
+}
+
+.notice {
+    color: #a5141a;
+    font-weight: bold;
+}
+
+.admin-note {
+    color: #666666;
+    margin-top: 20px;
+}
+
+.account-card input[type="file"],
+.account-card textarea {
+    display: block;
+    font-family: "Microsoft YaHei", "SimSun", Arial, sans-serif;
+    font-size: 15px;
+    margin-top: 4px;
+    max-width: 100%;
+}
+
+.account-card textarea {
+    border: 1px solid #bbbbbb;
+    box-sizing: border-box;
+    padding: 8px;
+    width: 100%;
+}
+
+.weekly-heading,
+.weekly-gallery {
+    background: #ffffff;
+    padding: 24px 30px;
+}
+
+.weekly-heading {
+    margin-bottom: 20px;
+}
+
+.weekly-heading h1 {
+    border-bottom: 2px solid #e51c23;
+    color: #222222;
+    font-size: 30px;
+    line-height: 1.5;
+    margin-bottom: 8px;
+    padding-bottom: 8px;
+}
+
+.weekly-gallery {
+    overflow: hidden;
+    padding: 24px;
+    text-align: center;
+}
+
+.bulletin-arrow {
+    background: #e51c23;
+    border: 0;
+    color: #ffffff;
+    cursor: pointer;
+    float: left;
+    font-size: 25px;
+    height: 480px;
+    width: 45px;
+}
+
+.bulletin-arrow:disabled {
+    background: #999999;
+    cursor: default;
+}
+
+.bulletin-stage {
+    float: left;
+    height: 480px;
+    line-height: 480px;
+    overflow: hidden;
+    width: 780px;
+}
+
+.bulletin-slide {
+    display: none;
+    height: 480px;
+    line-height: 480px;
+    width: 100%;
+}
+
+.bulletin-slide-active {
+    display: block;
+}
+
+.bulletin-hidden-description {
+    display: none;
+}
+
+.bulletin-image-button {
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+    line-height: normal;
+    max-height: 460px;
+    max-width: 100%;
+    vertical-align: middle;
+}
+
+.bulletin-image-button img {
+    border: 0;
+    display: inline;
+    height: auto;
+    max-height: 460px;
+    max-width: 100%;
+    vertical-align: middle;
+    width: auto;
+}
+
+.bulletin-empty {
+    color: #777777;
+    line-height: 480px;
+}
+
+.bulletin-counter {
+    color: #555555;
+    font-size: 17px;
+    padding: 10px 0 24px;
+    text-align: center;
+}
+
+.bulletin-lightbox {
+    background: #111111;
+    background: rgba(0, 0, 0, 0.88);
+    display: none;
+    height: 100%;
+    left: 0;
+    overflow: auto;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+}
+
+.bulletin-lightbox-open {
+    display: block;
+}
+
+.bulletin-lightbox-panel {
+    background: #ffffff;
+    margin: 4% auto;
+    min-height: 440px;
+    overflow: hidden;
+    padding: 48px 24px 24px;
+    position: relative;
+    width: 90%;
+}
+
+.bulletin-close {
+    background: #e51c23;
+    border: 0;
+    color: #ffffff;
+    cursor: pointer;
+    font-size: 15px;
+    padding: 8px 16px;
+    position: absolute;
+    right: 18px;
+    top: 12px;
+}
+
+.bulletin-large-image {
+    float: left;
+    line-height: 520px;
+    min-height: 440px;
+    text-align: center;
+    width: 64%;
+}
+
+.bulletin-large-image img {
+    height: auto;
+    max-height: 72vh;
+    max-width: 100%;
+    vertical-align: middle;
+    width: auto;
+}
+
+.bulletin-detail {
+    border-left: 1px solid #dddddd;
+    float: right;
+    line-height: 1.8;
+    min-height: 440px;
+    padding: 0 2%;
+    white-space: pre-wrap;
+    width: 29%;
+    word-wrap: break-word;
+}
+
+.bulletin-detail h2 {
+    color: #a5141a;
+    font-size: 22px;
+    margin-bottom: 14px;
+}
+
 .footer {
     background: #111111;
     color: #cccccc;
@@ -161,7 +441,8 @@ body {
 
 @media screen and (max-width: 600px) {
     .rules,
-    .download-panel {
+    .download-panel,
+    .weekly-heading {
         padding: 22px 18px;
     }
 
@@ -171,5 +452,46 @@ body {
 
     .download-link {
         word-wrap: break-word;
+    }
+
+    .weekly-gallery {
+        padding: 10px;
+    }
+
+    .bulletin-stage {
+        height: 320px;
+        line-height: 320px;
+        width: 70%;
+    }
+
+    .bulletin-slide,
+    .bulletin-empty {
+        height: 320px;
+        line-height: 320px;
+    }
+
+    .bulletin-arrow {
+        height: 320px;
+        width: 12%;
+    }
+
+    .bulletin-lightbox-panel {
+        margin: 8% auto;
+        padding: 48px 14px 18px;
+        width: 84%;
+    }
+
+    .bulletin-large-image,
+    .bulletin-detail {
+        border: 0;
+        float: none;
+        line-height: normal;
+        min-height: 0;
+        padding: 0;
+        width: 100%;
+    }
+
+    .bulletin-large-image {
+        margin-bottom: 20px;
     }
 }

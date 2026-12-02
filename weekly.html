@@ -1,0 +1,61 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>每周报刊 - C.A.T服务器</title>
+    <link rel="stylesheet" type="text/css" href="style.css">
+</head>
+<body>
+    <div class="top-bar">
+        <div class="header">
+            <a class="logo" href="index.html" title="C.A.T服务器首页">
+                <img src="cat-logo.png" alt="C.A.T服务器">
+            </a>
+            <div class="navigation">
+                <a class="nav-button" href="index.html">首页</a>
+                <a class="nav-button active" href="weekly.html">每周报刊</a>
+                <a class="nav-button" href="download.html">下载</a>
+                <a class="nav-button" href="account.html">账户</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="page weekly-page">
+        <div class="weekly-heading">
+            <h1>每周报刊</h1>
+            <p>使用键盘左右方向键切换报刊；点击图片可放大查看事件描述。</p>
+        </div>
+        <div class="weekly-gallery">
+            <button type="button" class="bulletin-arrow" id="bulletin-previous" title="上一期">&lt;</button>
+            <div class="bulletin-stage" id="bulletin-stage">
+                __BULLETIN_SLIDES__
+            </div>
+            <button type="button" class="bulletin-arrow" id="bulletin-next" title="下一期">&gt;</button>
+        </div>
+        <p class="bulletin-counter" id="bulletin-count" data-count="__BULLETIN_COUNT__">__BULLETIN_POSITION__</p>
+    </div>
+
+    <div class="bulletin-lightbox" id="bulletin-lightbox">
+        <div class="bulletin-lightbox-panel">
+            <button type="button" class="bulletin-close" id="bulletin-close">关闭</button>
+            <div class="bulletin-large-image">
+                <img id="bulletin-large-image" src="" alt="放大的每周报刊">
+            </div>
+            <div class="bulletin-detail">
+                <h2>事件描述</h2>
+                <div id="bulletin-detail-text"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <div class="footer-content">
+            <p>网站制作人（网名）：一只流浪的扫兴客</p>
+            <p>网站负责人：待定</p>
+            <p>备案情况：待定</p>
+        </div>
+    </div>
+    <script type="text/javascript" src="weekly.js"></script>
+</body>
+</html>
